@@ -52,4 +52,7 @@ west build -b neorv32 samples/hello_world -- -DCMAKE_PROGRAM_PATH=/path/neorv32-
 ```
 
 5. If the hello world message is not seen after booting, then consider reading this issue https://github.com/stnolting/neorv32/issues/750 and applying patches from these [`commits`](https://github.com/zephyrproject-rtos/zephyr/pull/65627/commits) 
+
+## Additional References 
+https://docs.zephyrproject.org/latest/boards/others/neorv32/doc/index.html
  
