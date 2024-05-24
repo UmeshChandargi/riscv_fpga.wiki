@@ -76,6 +76,36 @@ FATAL ERROR: command exited with status 1: /home/chandargi/.local/bin/cmake --bu
 
   include the changes from this commit - https://github.com/zephyrproject-rtos/zephyr/pull/71294/commits/04e059eb8c6fd494c0f955e4e229445839062b0e
 
+### Testing the Zephyr shell
+
+![Screenshot from 2024-05-24 12-45-28](https://github.com/UmeshChandargi/riscv_fpga/assets/136109148/d1ca0382-77f2-4a7d-86f7-21d9f019499d)
+
+1. Testing kernel commands
+
+```~/zephyrproject/zephyr> grep -r 'SHELL_CMD' .```
+
+````./subsys/shell/modules/kernel_service.c:		return SHELL_CMD_HELP_PRINTED;
+./subsys/shell/modules/kernel_service.c:	SHELL_CMD(cold, NULL, "Cold reboot.", cmd_kernel_reboot_cold),
+./subsys/shell/modules/kernel_service.c:	SHELL_CMD(warm, NULL, "Warm reboot.", cmd_kernel_reboot_warm),
+./subsys/shell/modules/kernel_service.c:	SHELL_CMD(cycles, NULL, "Kernel cycles.", cmd_kernel_cycles),
+./subsys/shell/modules/kernel_service.c:	SHELL_CMD(reboot, &sub_kernel_reboot, "Reboot.", NULL),
+./subsys/shell/modules/kernel_service.c:	SHELL_CMD(stacks, NULL, "List threads stack usage.", cmd_kernel_stacks),
+./subsys/shell/modules/kernel_service.c:	SHELL_CMD(threads, NULL, "List kernel threads.", cmd_kernel_threads),
+./subsys/shell/modules/kernel_service.c:	SHELL_CMD(heap, NULL, "System heap usage statistics.", cmd_kernel_heap),
+./subsys/shell/modules/kernel_service.c:	SHELL_CMD_ARG(uptime, NULL, "Kernel uptime. Can be called with the -p or --pretty options",
+./subsys/shell/modules/kernel_service.c:	SHELL_CMD(version, NULL, "Kernel version.", cmd_kernel_version),
+./subsys/shell/modules/kernel_service.c:	SHELL_CMD_ARG(sleep, NULL, "ms", cmd_kernel_sleep, 2, 0),
+./subsys/shell/modules/kernel_service.c:	SHELL_CMD_ARG(log-level, NULL, "<module name> <severity (0-4)>",
+./subsys/shell/modules/kernel_service.c:SHELL_CMD_REGISTER(kernel, &sub_kernel, "Kernel commands", NULL);
+````
+![Screenshot from 2024-05-24 13-19-28](https://github.com/UmeshChandargi/riscv_fpga/assets/136109148/69e13007-3199-4919-96ea-ecf9ad36299f)
+
+2. Testing memory read/write
+Add this ```CONFIG_DEVMEM_SHELL=y``` in `prj.conf`
+
+![Screenshot from 2024-05-24 15-19-01](https://github.com/UmeshChandargi/riscv_fpga/assets/136109148/f66601e8-1137-4a46-830d-da2313eb8591)
+
+
 
 ## Additional References 
 https://docs.zephyrproject.org/latest/boards/others/neorv32/doc/index.html
