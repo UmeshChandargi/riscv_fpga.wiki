@@ -59,7 +59,7 @@ west build -b neorv32 samples/hello_world -- -DCMAKE_PROGRAM_PATH=/path/neorv32-
 ````
 ~/zephyrproject/zephyr> west build -b neorv32 samples/subsys/shell/shell_module --build-dir build2 --pristine -- -DCMAKE_PROGRAM_PATH=/home.filer/chandargi/GIT_repo/neorv32-setups/neorv32/sw/image_gen/
 ````
-If you get the below error:
+  If you get the below error:
 ````
 /home/chandargi/zephyr-sdk-0.16.5-1/riscv64-zephyr-elf/bin/../lib/gcc/riscv64-zephyr-elf/12.2.0/../../../../riscv64-zephyr-elf/bin/ld.bfd: zephyr/zephyr_pre0.elf section `rodata' will not fit in region `ROM'
 /home/chandargi/zephyr-sdk-0.16.5-1/riscv64-zephyr-elf/bin/../lib/gcc/riscv64-zephyr-elf/12.2.0/../../../../riscv64-zephyr-elf/bin/ld.bfd: region `ROM' overflowed by 596 bytes
@@ -67,14 +67,14 @@ collect2: error: ld returned 1 exit status
 ninja: build stopped: subcommand failed.
 FATAL ERROR: command exited with status 1: /home/chandargi/.local/bin/cmake --build /home/chandargi/zephyrproject/zephyr/build2
 ````
-then we need to enable ```CONFIG_SHELL_MINIMAL=y```.
+  then we need to enable ```CONFIG_SHELL_MINIMAL=y```.
 
-we can add this line in the prj.conf
+  we can add this line in the prj.conf
 ```~/zephyrproject/zephyr/samples/subsys/shell/shell_module> nano prj.conf```
 
 2. After the build is completed, if there is no output in the UART terminal, then refer to this - https://github.com/stnolting/neorv32/discussions/172
 
-include the changes from this commit - https://github.com/zephyrproject-rtos/zephyr/pull/71294/commits/04e059eb8c6fd494c0f955e4e229445839062b0e
+  include the changes from this commit - https://github.com/zephyrproject-rtos/zephyr/pull/71294/commits/04e059eb8c6fd494c0f955e4e229445839062b0e
 
 
 ## Additional References 
