@@ -56,11 +56,12 @@ west build -b neorv32 samples/hello_world -- -DCMAKE_PROGRAM_PATH=/path/neorv32-
 ## Getting Zephyr shell on UART
 
 1. Use this command to build the shell module
-````
+````csh
 ~/zephyrproject/zephyr> west build -b neorv32 samples/subsys/shell/shell_module --build-dir build2 --pristine -- -DCMAKE_PROGRAM_PATH=/home.filer/chandargi/GIT_repo/neorv32-setups/neorv32/sw/image_gen/
 ````
   If you get the below error:
-````
+````csh
+
 /home/chandargi/zephyr-sdk-0.16.5-1/riscv64-zephyr-elf/bin/../lib/gcc/riscv64-zephyr-elf/12.2.0/../../../../riscv64-zephyr-elf/bin/ld.bfd: zephyr/zephyr_pre0.elf section `rodata' will not fit in region `ROM'
 /home/chandargi/zephyr-sdk-0.16.5-1/riscv64-zephyr-elf/bin/../lib/gcc/riscv64-zephyr-elf/12.2.0/../../../../riscv64-zephyr-elf/bin/ld.bfd: region `ROM' overflowed by 596 bytes
 collect2: error: ld returned 1 exit status
@@ -70,7 +71,9 @@ FATAL ERROR: command exited with status 1: /home/chandargi/.local/bin/cmake --bu
   then we need to enable ```CONFIG_SHELL_MINIMAL=y```.
 
   we can add this line in the prj.conf
-```~/zephyrproject/zephyr/samples/subsys/shell/shell_module> nano prj.conf```
+```csh 
+~/zephyrproject/zephyr/samples/subsys/shell/shell_module> nano prj.conf
+```
 
 2. After the build is completed, if there is no output in the UART terminal, then refer to this - https://github.com/stnolting/neorv32/discussions/172
 
@@ -82,9 +85,12 @@ FATAL ERROR: command exited with status 1: /home/chandargi/.local/bin/cmake --bu
 
 1. Testing kernel commands
 
-```~/zephyrproject/zephyr> grep -r 'SHELL_CMD' .```
+```csh
+~/zephyrproject/zephyr> grep -r 'SHELL_CMD' .
+```
 
-````./subsys/shell/modules/kernel_service.c:		return SHELL_CMD_HELP_PRINTED;
+````csh
+./subsys/shell/modules/kernel_service.c:		return SHELL_CMD_HELP_PRINTED;
 ./subsys/shell/modules/kernel_service.c:	SHELL_CMD(cold, NULL, "Cold reboot.", cmd_kernel_reboot_cold),
 ./subsys/shell/modules/kernel_service.c:	SHELL_CMD(warm, NULL, "Warm reboot.", cmd_kernel_reboot_warm),
 ./subsys/shell/modules/kernel_service.c:	SHELL_CMD(cycles, NULL, "Kernel cycles.", cmd_kernel_cycles),
