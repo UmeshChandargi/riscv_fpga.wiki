@@ -107,6 +107,7 @@ FATAL ERROR: command exited with status 1: /home/chandargi/.local/bin/cmake --bu
 ![Screenshot from 2024-05-24 13-19-28](https://github.com/UmeshChandargi/riscv_fpga/assets/136109148/69e13007-3199-4919-96ea-ecf9ad36299f)
 
 2. Testing memory read/write
+
 Add this ```CONFIG_DEVMEM_SHELL=y``` in `prj.conf`
 
 ![Screenshot from 2024-05-24 15-19-01](https://github.com/UmeshChandargi/riscv_fpga/assets/136109148/f66601e8-1137-4a46-830d-da2313eb8591)
